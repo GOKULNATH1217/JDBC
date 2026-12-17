@@ -45,6 +45,7 @@ public class App {
 
         public static void getRecordsById() throws Exception
         {
+            
             Scanner sc = new Scanner(System.in);
             System.out.print("ENTER THE ID :");
             int input=sc.nextInt();
@@ -60,6 +61,7 @@ public class App {
 
            while(resultset.next())
             {
+                
                 System.out.println(resultset.getInt("Employee_ID"));
                 System.out.println(resultset.getString("Employee_Name"));
                 System.out.println(resultset.getString("Department"));
@@ -68,6 +70,7 @@ public class App {
                 System.out.println(resultset.getDouble("Salary"));
                 System.out.println("--------------------");
             }
+            
 
             resultset.close();
             ps.close();
@@ -76,15 +79,18 @@ public class App {
         }
 
 
+
+
          public static void getRecordsBySalary() throws Exception
         {
-            Scanner sc = new Scanner(System.in);
+            
+            int count=0;
             System.out.print("ENTER THE SALARY STARING :");
             int input=sc.nextInt();
             System.out.print("ENTER THE SALARY ENDING :");
             int input2=sc.nextInt();
 
-            String query="select * from employees where Salary > ? AND Salary < ?" ;
+            String query="select * from employees where Salary BETWEEN ? AND ?" ;
 
             Connection connection = getConnection();
 
@@ -95,6 +101,7 @@ public class App {
 
            while(resultset.next())
             {
+                count++;
                 System.out.println(resultset.getInt("Employee_ID"));
                 System.out.println(resultset.getString("Employee_Name"));
                 System.out.println(resultset.getString("Department"));
@@ -103,15 +110,69 @@ public class App {
                 System.out.println(resultset.getDouble("Salary"));
                 System.out.println("--------------------");
             }
+            System.out.println();
+            System.out.println("TOTAL COUNT : "+ count);
 
             resultset.close();
             ps.close();
             connection.close();
 
         }
+
+
+
+        public static void insertIntoEmployee() throws Exception
+        {
+
+            String query = "INSERT INTO employees VALUES (? , ? , ? , ? , ? , ?)";
+            Scanner sc = new Scanner(System.in);
+            System.out.print("ENTER ID : ");
+            int id=sc.nextInt();
+            sc.nextLine();
+            System.out.println();
+
+            System.out.print("ENTER THE NAME : ");
+            String name=sc.nextLine();
+            System.out.println();
+
+            System.out.print("ENTER THE DEPT : ");
+            String dept=sc.nextLine();
+            System.out.println();
+
+            System.out.print("ENTER THE GENDER : ");
+            String gender = sc.nextLine();
+            System.out.println();
+
+            System.out.print("ENTER THE CITY");
+            String city=sc.nextLine();
+            System.out.println();
+
+            System.out.print("ENTER THE SALARY : ");
+            double salary=sc.nextDouble();
+            System.out.println();
+
+
+
+            Connection connection=getConnection();
+
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setInt(1, id);
+            ps.setString(2, name);
+            ps.setString(3, dept);
+            ps.setString(4, gender);
+            ps.setString(5, city);
+            ps.setDouble(6, salary);
+
+            int rows = ps.executeUpdate();
+
+            System.out.println(rows);
+
+        }
+
     public static void main(String[] args) throws Exception {
             // App.getRecords();
             // App.getRecordsById();
-            App.getRecordsBySalary();
+            // App.getRecordsBySalary();
+            App.insertIntoEmployee();
     }
 }
