@@ -47,16 +47,16 @@ public class App {
         {
             Scanner sc = new Scanner(System.in);
             System.out.print("ENTER THE ID :");
-            String input=sc.next();
+            int input=sc.nextInt();
             
 
-            String query="select * from employees where employee_id = " + input;
+            String query="select * from employees where employee_id = ? " ;
 
             Connection connection = getConnection();
 
-            Statement statement = connection.createStatement();
-
-            ResultSet resultset = statement.executeQuery(query);
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setInt(1, input);
+            ResultSet resultset = ps.executeQuery();
 
            while(resultset.next())
             {
@@ -70,12 +70,48 @@ public class App {
             }
 
             resultset.close();
-            statement.close();
+            ps.close();
+            connection.close();
+
+        }
+
+
+         public static void getRecordsBySalary() throws Exception
+        {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("ENTER THE SALARY STARING :");
+            int input=sc.nextInt();
+            System.out.print("ENTER THE SALARY ENDING :");
+            int input2=sc.nextInt();
+
+            String query="select * from employees where Salary > ? AND Salary < ?" ;
+
+            Connection connection = getConnection();
+
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setInt(1, input);
+            ps.setInt(2, input2);
+            ResultSet resultset = ps.executeQuery();
+
+           while(resultset.next())
+            {
+                System.out.println(resultset.getInt("Employee_ID"));
+                System.out.println(resultset.getString("Employee_Name"));
+                System.out.println(resultset.getString("Department"));
+                System.out.println(resultset.getString("Gender"));
+                System.out.println(resultset.getString("City"));
+                System.out.println(resultset.getDouble("Salary"));
+                System.out.println("--------------------");
+            }
+
+            resultset.close();
+            ps.close();
             connection.close();
 
         }
     public static void main(String[] args) throws Exception {
             // App.getRecords();
-            App.getRecordsById();
+            // App.getRecordsById();
+            App.getRecordsBySalary();
     }
 }
