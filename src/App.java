@@ -168,9 +168,53 @@ public class App {
 
             System.out.println(rows);
 
-
+            sc.close();
             ps.close();
             connection.close();
+
+        }
+
+        public static void updateSalaryById() throws Exception
+        {
+            Scanner sc = new Scanner(System.in);
+
+            System.out.println("ENTER THE ID : ");
+            int input1=sc.nextInt();
+            String query = "UPDATE employees SET Salary = ? WHERE Employee_Id = ?";
+
+            System.out.println("ENTER THE SALARY AMOUNT : ");
+            double input2 = sc.nextDouble();
+
+            Connection connection = getConnection();
+
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setDouble(1,input2);
+            ps.setInt(2,input1);
+
+            int rows = ps.executeUpdate();
+            System.out.println(rows +" AFFECTED ");
+
+            sc.close();
+            ps.close();
+            connection.close();
+        }
+
+        public static void deleteById() throws Exception
+
+        {
+            Scanner sc = new Scanner(System.in);
+            String query= "DELETE FROM employees WHERE Employee_Id = ? ";
+
+            Connection connection = getConnection();
+            
+            PreparedStatement ps = connection.prepareStatement(query);
+            System.out.println("ENTER THE ID : ");
+            int input=sc.nextInt();
+
+            ps.setInt(1,input);
+
+            int rows=ps.executeUpdate();
+            System.out.println(rows + " AFFECTED");
 
         }
 
@@ -178,6 +222,8 @@ public class App {
             // App.getRecords();
             // App.getRecordsById();
             // App.getRecordsBySalary();
-            App.insertIntoEmployee();
+            // App.insertIntoEmployee();
+            // App.updateSalaryById();
+            App.deleteById();
     }
 }
