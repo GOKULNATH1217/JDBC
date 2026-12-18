@@ -3,7 +3,7 @@ import java.util.*;
 public class App {
         static String url="jdbc:mysql://localhost:3306/companydb";
         static    String username="root";
-        static   String password = "@thangoo1217!";
+        static   String password = "*";
 
     public static Connection getConnection() throws Exception
     {
