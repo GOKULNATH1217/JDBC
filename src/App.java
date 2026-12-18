@@ -83,6 +83,7 @@ public class App {
 
          public static void getRecordsBySalary() throws Exception
         {
+            Scanner sc = new Scanner(System.in);
             
             int count=0;
             System.out.print("ENTER THE SALARY STARING :");
@@ -166,6 +167,10 @@ public class App {
             int rows = ps.executeUpdate();
 
             System.out.println(rows);
+
+
+            ps.close();
+            connection.close();
 
         }
 
